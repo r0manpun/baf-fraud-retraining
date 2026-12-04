@@ -1,0 +1,10 @@
+streamlit==1.67.0
+altair==6.3.0
+pandas==2.2.3
+numpy==2.3.5
+scipy==1.17.0
+scikit-learn==1.8.0
+xgboost==3.4.1
+lightgbm==4.7.0
+matplotlib==3.10.8
+threadpoolctl==3.6.0

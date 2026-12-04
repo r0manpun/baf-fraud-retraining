@@ -1,0 +1,16 @@
+test_fairness_counts (test_protocol.ProtocolTests.test_fairness_counts) ... ok
+test_fit_reuse (test_protocol.ProtocolTests.test_fit_reuse) ... ok
+test_threshold_cap (test_protocol.ProtocolTests.test_threshold_cap) ... ok
+test_tied_scores (test_protocol.ProtocolTests.test_tied_scores) ... ok
+test_windows (test_protocol.ProtocolTests.test_windows) ... ok
+test_counts_and_rates (test_protocol.ReferenceTests.test_counts_and_rates) ... ok
+test_coverage (test_protocol.ReferenceTests.test_coverage) ... ok
+test_month_three (test_protocol.ReferenceTests.test_month_three) ... ok
+test_summary (test_protocol.ReferenceTests.test_summary) ... ok
+test_windows_and_cap (test_protocol.ReferenceTests.test_windows_and_cap) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.017s
+
+OK
+Compile check exit status: 0
