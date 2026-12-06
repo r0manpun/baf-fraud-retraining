@@ -1,12 +1,10 @@
-"""Access the fixed, verified experiment exports used by the demonstration."""
-
 from pathlib import Path
 import json
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
-RESULTS = ROOT / "reference_results"
+RESULTS = ROOT / "results"
 MODELS = {"logistic": "Logistic regression", "forest": "Random forest",
           "xgboost": "XGBoost", "lightgbm": "LightGBM"}
 METHODS = {"static": "Static", "expanding": "Expanding", "sliding": "Sliding"}

@@ -1,68 +1,140 @@
 # Keeping Fraud Detection Accurate and Fair Over Time in Banks
 
-MSc research software | fraud Base v2 | Python 3.12 | Streamlit
+**MSc Masters Project | University of the West of Scotland (London Campus) | 2026**
 
-## 1. Overview
+Research computing artefact: a Python machine-learning framework for evaluating temporal retraining, fraud detection performance and age-related fairness, with a Streamlit results dashboard.
 
-This project investigates whether periodically retraining bank account fraud classifiers changes fraud detection and age-related false positive disparities over time. It compares Logistic Regression, Random Forest, XGBoost and LightGBM using static, expanding and two-month sliding training windows. The Streamlit dashboard displays the supplied benchmark results and optionally reruns a selected training window.
+## 1. Project overview
 
-The archive preserves the uploaded dashboard, research modules and aggregate reference outputs. Three command-line wrappers and aggregate regression tests have been added to make the existing research package easier to run. No reference results or original research algorithms have been changed.
+This project investigates whether retraining bank account fraud classifiers over time changes their ability to detect fraud and their false-positive disparities between customers aged under 50 and those aged 50 or above. Four classifiers are evaluated using three chronological training strategies on the synthetic Bank Account Fraud (BAF) Base v2 dataset.
 
-## 2. Quick start: dashboard (no dataset needed)
+The artefact comprises a reproducible command-line experiment pipeline, statistical analysis, verification scripts and an interactive dashboard. Models can be trained individually. The dashboard reads aggregate files in `results/`, which can be regenerated from the experiment checkpoints; opening the dashboard does not automatically train the models.
 
-Extract the archive and open the folder containing `app.py` in a terminal or VS Code. Install Python 3.12, then run:
+## Quick start — view the submitted results
+The repository is intended to include the completed aggregate experiment outputs in `results/`. These are saved outputs from the research pipeline, not hard-coded dashboard values. To inspect the submitted findings, **no dataset download, model training, checkpoint generation, bootstrap rerun or comparison command is required**.
 
-**macOS / Linux**
+1. Clone the public repository using the URL in the dissertation, or select **Code → Download ZIP** on GitHub and extract it.
+2. Open a terminal in the repository root (the folder containing `app.py`). Create a Python 3.13 virtual environment and install dependencies
+
+### macOS / Linux
 
 ```bash
-python3.12 -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-python -m streamlit run app.py
 ```
 
-**Windows (Command Prompt)**
+### Windows (Command Prompt)
 
 ```bat
-py -3.12 -m venv .venv
+py -3 -m venv .venv
 .venv\Scripts\activate
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+```
+
+3. Launch the dashboard:
+
+```bash
 python -m streamlit run app.py
 ```
 
-Open http://localhost:8501 if the browser does not open automatically. Stop the server with Ctrl+C. The dashboard reads saved aggregate CSVs; it does not train models merely by displaying the results.
-
-
-## 3. Dataset and live training
-
-The benchmark uses the official synthetic Bank Account Fraud Base v2 dataset: 1,000,000 applications, 32 columns, 11,029 fraud cases and eight month indices (0–7). Download [Base.csv from the authors' Kaggle v2 release](https://www.kaggle.com/datasets/sgpjesus/bank-account-fraud-dataset-neurips-2022/versions/2?select=Base.csv) and place it in `data/Base.csv`.
-
-Expected SHA-256:
+## 2. Repository contents
 
 ```text
-7bf10a37ce07e72e14c1b09e5efee3d27261fraudf4facc7da767b0474dcf9b809
+.
+├── app.py                     # Streamlit dashboard
+├── dashboard_data.py          # Loads aggregate results
+├── charts.py                  # Interactive charts
+├── live_experiment.py         # Optional single-window demonstration
+├── experiment.py              # Main training entry point
+├── compare.py                 # Statistical analysis and plots
+├── verify_reference.py        # Independent verification entry point
+├── requirements.txt           # Python dependencies
+├── README.md                  # This guide
+├── TEST_REPORT.txt            # Historical test report
+├── fraud_retraining/          # Research implementation
+├── tests/test_protocol.py     # Automated tests
+├── data/                      # Place Base.csv here
+├── runs/                      # Created during training
+└── results/                   # Saved/generated aggregate outputs
 ```
 
-In the dashboard select **Live experiment**, choose the dataset path, classifier, training strategy, test month and seed, and click the training button. For a short demonstration select Logistic regression, Static, month 3, seed 42. LightGBM on macOS may need `brew install libomp`. The live screen runs a single window and does not overwrite the reference results.
+The raw dataset and full training checkpoints are not distributed in the supplied archive. The archive includes saved main benchmark aggregates for inspection; they are not evidence of a fresh execution by the reader.
 
-## 4. Full benchmark reproduction
+## 3. Installation
 
-Run from the project root after installing training dependencies and obtaining the exact dataset:
+Use Python 3.13 (the saved experiment manifest records Python 3.13.5). Run the commands from the repository root, where `app.py` is located. A CPU-based computer with sufficient memory and disk space for the dataset and model training is required; Random Forest may be particularly resource intensive.
+
+Clone the public GitHub repository using the URL supplied with the dissertation, or use GitHub's **Code → Download ZIP** option and extract the archive.
+
+### macOS / Linux
 
 ```bash
-python experiment.py --data data/Base.csv --out runs --model logistic --threads 1
-python experiment.py --data data/Base.csv --out runs --model forest --threads 6
-python experiment.py --data data/Base.csv --out runs --model xgboost --threads 1
-python experiment.py --data data/Base.csv --out runs --model lightgbm --threads 1
-python compare.py --data data/Base.csv --runs runs --out outputs
-python verify_reference.py --data data/Base.csv --runs runs --out outputs
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-Defaults: seeds 42, 123, 2026; 100 forest trees; 2,000 bootstrap draws. The forest may be computationally expensive. The code saves checkpoints and resumes completed windows with the same configuration. Use a fresh directory if changing settings. Run at most one process per model per run directory. For a pilot, use `--seeds 42` on all four training commands and a separate run/output directory; the full verification command expects all three seeds. Newly generated outputs are separate from the supplied `reference_results/` directory.
+### Windows (Command Prompt)
 
-## 5. Chronological research design
+```bat
+py -3 -m venv .venv
+.venv\Scripts\activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
 
-| Test month | Validation month | Static training | Expanding training | Sliding training |
+On macOS, LightGBM may require the OpenMP runtime. If Homebrew is installed, use `brew install libomp` if an OpenMP-related error occurs.
+
+The requirements file pins NumPy, pandas, SciPy, scikit-learn, XGBoost, LightGBM, Matplotlib, Altair, Streamlit and threadpoolctl. Package installation on a new machine has not been independently verified for this archive.
+
+## 4. Dataset
+
+Download **Base.csv** from the [Bank Account Fraud Dataset, Kaggle version 2](https://www.kaggle.com/datasets/sgpjesus/bank-account-fraud-dataset-neurips-2022/versions/2?select=Base.csv). Place the original, unmodified file at `data/Base.csv`. Do not use the other BAF variants for reproducing this benchmark.
+
+| Property | Value |
+|---|---|
+| Applications | 1,000,000 |
+| Columns | 32 |
+| Fraud cases | 11,029 |
+| Month indices | 0–7 |
+| Target | `fraud_bool` |
+| Audit attribute | `customer_age` |
+| Age groups | Under 50 and 50+ |
+
+Expected SHA-256 (from `fraud_retraining/data.py` and the saved manifest):
+
+```text
+7bf10a37ce07e72e14c1b09e5efee3d27261baff4facc7da767b0474dcf9b809
+```
+
+To check the checksum on any platform:
+
+```bash
+python -c "from pathlib import Path; from fraud_retraining.data import dataset_fingerprint; print(dataset_fingerprint(Path('data/Base.csv')))"
+```
+
+Keep the source CSV unchanged, including row order. Obtain the dataset directly from its authors and follow their applicable licence and access terms. Do not publish the CSV or row-level outputs without checking those terms.
+
+## 5. Research methodology
+
+| Setting | Configuration |
+|---|---|
+| Classifiers | Logistic Regression, Random Forest, XGBoost, LightGBM |
+| Strategies | Static, Expanding, Sliding (two months) |
+| Random seeds | 42, 123, 2026 |
+| Main-model predictors | 29; age, month and target excluded |
+| Validation FPR cap | 5% |
+| Bootstrap draws | 2,000 (seed 917) |
+| Unique model fits | 108 |
+| Monthly evaluation records | 180 |
+
+### Chronological splitting
+
+| Test month | Validation month | Static | Expanding | Sliding |
 |---|---|---|---|---|
 | 3 | 2 | 0–1 | 0–1 | 0–1 |
 | 4 | 3 | 0–1 | 0–2 | 1–2 |
@@ -70,74 +142,160 @@ Defaults: seeds 42, 123, 2026; 100 forest trees; 2,000 bootstrap draws. The fore
 | 6 | 5 | 0–1 | 0–4 | 3–4 |
 | 7 | 6 | 0–1 | 0–5 | 4–5 |
 
-Training uses 29 predictors. The fraud label, the month index and age are held outside the model inputs. Age is reserved for auditing. Five categorical columns use training-only one-hot encoding with support for unseen categories. Numerical missing values use training medians when needed. Negative sentinel values supplied by the dataset stay as values. Numeric variables are standardised for logistic regression. The four estimators use default learning settings, native class prevalence, and no tuning. The seeds, CPU threads and LightGBM log verbosity are set explicitly. Window 0–1 is fitted once per model and seed and shared across methods at month 3. This gives 108 fits and 180 evaluation rows.
+All eight months contribute to the protocol, but only months 3–7 are test months. Preprocessing is fitted on training data only. Categorical predictors are one-hot encoded, numeric missing values are median-imputed where necessary, and logistic regression uses numeric scaling. The initial training window is shared across the three strategies, avoiding redundant fits. The validation threshold is selected from genuine scores to cap validation FPR at 5%; only scores strictly above the threshold are flagged. The threshold is applied unchanged to the following test month, whose FPR may differ from 5%. Static model parameters remain fixed, but its threshold is recalculated each month.
 
-For each validation month, the threshold is the genuine score immediately below the permitted top `floor(n / 20)` flags. Strictly greater scores are flagged. This keeps the realised validation false positive rate at or below 5% and leaves the cutoff ties unflagged. On the following month the same threshold is applied unchanged. Test FPR can move above or below 5%. The static estimator never changes, although its numeric threshold can change each month.
+### Evaluation and fairness
 
-Recall is the share of fraud flagged. Group FPR is the share of genuine applications flagged in that group. The fairness ratio divides the under-50 FPR by the 50+ FPR. A ratio of 1 is parity, and below 1 means older applicants receive more false alerts. An undefined ratio is stored as missing. Distance from parity is the absolute difference between the ratio and 1, computed before averaging.
+- **Recall:** TP / (TP + FN), the proportion of fraud correctly flagged.
+- **False-positive rate (FPR):** FP / (FP + TN), the proportion of genuine applications incorrectly flagged.
+- **Age-group FPR:** false positives divided by genuine applications in each age group.
+- **Fairness ratio:** FPR under 50 divided by FPR age 50+. A value of 1 indicates equal group FPR, below 1 indicates a higher FPR for older customers, and above 1 indicates a higher FPR for younger customers. Undefined ratios are recorded as missing.
+- **Distance from parity:** absolute difference between the fairness ratio and 1, calculated before averaging.
 
-## 6. Metrics and interpretation
+Age is retained for fairness auditing even though it is excluded from the main models' predictors. Removing age does not guarantee fairness because other variables may act as proxies.
 
-- Recall = TP / (TP + FN): fraction of fraud detected.
-- Test FPR = FP / (FP + TN): fraction of genuine applications incorrectly flagged.
-- Group FPR: false alerts among genuine applications in the age group.
-- Fairness ratio = FPR under 50 / FPR age 50+: 1 means equal group FPR; below 1 indicates a higher false alert rate among older applicants. Undefined ratios are missing.
-- Distance from parity = absolute value of (ratio − 1).
+Paired stratified bootstrap intervals share sampled test cases across methods and seeds, conditional on the observed months and fitted models. Directional claims require a paired interval excluding zero and non-overlapping marginal intervals. Comparisons are exploratory, not adjusted for multiplicity, and do not guarantee future deployment performance.
 
-The benchmark uses paired stratified bootstrap intervals, preserving shared test cases across methods and seeds. These intervals are conditional on the observed months and fitted models, not guarantees about future deployments. 
+## 6. Reproduce the experiment
 
-## 7. Source code map
+Train each classifier separately. Each command evaluates all three strategies, five test months and three default seeds. The forest uses 100 trees by default. Adjust thread counts to suit the available CPU; use a new run directory if changing configurations. Avoid simultaneous processes writing to the same model directory.
 
-| File | Responsibility |
-|---|---|
-| `app.py` | Dashboard screens and user interaction |
-| `dashboard_data.py` | Loads saved result tables |
-| `charts.py` | Interactive Altair charts |
-| `live_experiment.py` | Runs one selected model window |
-| `experiment.py` | Full training CLI wrapper |
-| `compare.py` | Analysis CLI wrapper |
-| `verify_reference.py` | Independent prediction verification CLI wrapper |
-| `fraud_retraining/data.py` | Dataset validation, feature separation, monthly batches |
-| `fraud_retraining/protocol.py` | Models, seeds and chronological windows |
-| `fraud_retraining/models.py` | Classifiers and training-only preprocessing |
-| `fraud_retraining/training.py` | Model fitting, scoring and monthly evaluation |
-| `fraud_retraining/metrics.py` | Threshold selection and confusion/fairness metrics |
-| `fraud_retraining/checkpoints.py` | Run checkpoints and packed predictions |
-| `fraud_retraining/bootstrap.py` | Paired confidence intervals |
-| `fraud_retraining/analysis.py` | Aggregation and output export |
-| `fraud_retraining/charts.py` | Static benchmark plots |
-| `fraud_retraining/verification.py` | Checks metrics against prediction flags |
-| `tests/test_protocol.py` | Added protocol and aggregate consistency tests |
-| `reference_results/` | Original aggregate results and provenance manifest |
-| `DASHBOARD_README.md` | Original dashboard instructions |
-| `BENCHMARK_README.md` | Original detailed benchmark methodology |
+### Logistic Regression
 
-## 8. Testing and evidence
+```bash
+python experiment.py --data data/Base.csv --out runs --model logistic --threads 1
+```
+
+### Random Forest
+
+```bash
+python experiment.py --data data/Base.csv --out runs --model forest --threads 6
+```
+
+### XGBoost
+
+```bash
+python experiment.py --data data/Base.csv --out runs --model xgboost --threads 1
+```
+
+### LightGBM
+
+```bash
+python experiment.py --data data/Base.csv --out runs --model lightgbm --threads 1
+```
+
+Each model generates 27 unique fits and 45 monthly evaluation records. Checkpoints and prediction flags are stored under `runs/<model>/`; completed windows can be reused with matching configurations. Do not delete them before comparison and verification.
+
+### Generate comparisons
+
+After all four models complete:
+
+```bash
+python compare.py --data data/Base.csv --runs runs --out results
+```
+
+To analyse just one completed model or a subset without overwriting the full dashboard results:
+
+```bash
+python compare.py --data data/Base.csv --runs runs --out results_logistic --models logistic
+python compare.py --data data/Base.csv --runs runs --out results_partial --models logistic forest
+```
+
+The current dashboard assumes all four models are present in `results/`; use partial directories for standalone analysis rather than replacing its complete results. Each comparison command replaces the aggregate files in its selected output directory, not the training checkpoints.
+
+For a short pilot, add `--seeds 42` to each chosen training command and use separate run and output directories. Do not mix pilot and full benchmark results. The full verifier requires the complete default benchmark.
+
+## 7. Supplementary age-feature sensitivity analysis
+
+The dashboard includes a controlled static LightGBM comparison with age included versus age excluded. This is separate from the main age-group audit and is intended to isolate the effect of using age as a predictor while holding the training strategy, chronological splits and seeds constant.
+
+**Archive limitation:** the latest supplied ZIP does not contain the supplementary experiment script or its CSV outputs. The separately supplied `age_feature_experiment.py` must be placed in the repository root and checked before the following command can be used:
+
+```bash
+python age_feature_experiment.py --data data/Base.csv --out results --threads 1
+```
+
+That supplementary script is designed to produce `age_feature_check.csv`, `age_feature_intervals.csv`, `age_feature_monthly.csv` and `age_feature_manifest.json` using six static LightGBM fits and 30 monthly evaluations. The first two files are required by the dashboard's age-feature section. These are additional to the main benchmark counts. Do not substitute fabricated or unrelated results if the files are missing. The full BAF execution of this supplementary script has not been verified here.
+
+## 8. Verify the experiment and run tests
+
+After completing the full benchmark and comparison, verify the saved prediction flags and aggregate metrics:
+
+```bash
+python verify_reference.py --data data/Base.csv --runs runs --out results > results/verification.txt
+```
+
+Check the command completed successfully and inspect the transcript. The verifier checks coverage, confusion counts, age-group metrics, identical initial-window predictions, validation caps, aggregate means and bootstrap interval rules. Despite the script name, it verifies the supplied output directory against run checkpoints.
+
+Run the protocol-only tests without needing the dataset:
+
+```bash
+python -m unittest discover -s tests -p test_protocol.py -k ProtocolTests -v
+```
+
+The complete test suite can be invoked with:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-These tests need only NumPy and pandas and use small arrays and the supplied aggregate tables. They check time windows, shared fits, threshold ties, FPR caps, counts, fairness ratios, month-3 agreement and summary means. They do not reproduce model training or independently validate row-level prediction flags. `reference_results/verification.txt` is the supplied historical verification transcript, not a new run. See `TEST_REPORT.txt` for the checks executed during packaging.
+## 9. Launch the dashboard
 
-Reference outputs include monthly metrics (180 rows), summaries (12 rows), paired comparisons (24 rows), dataset profile, run manifest and supplementary age-feature tables. The raw dataset, prediction checkpoints, full original test suite, age-feature experiment script and static plot files are not present in the supplied archive. The dashboard can plot the supplied tables; the main benchmark CLI can regenerate static plots after training.
+After generating the main results and supplementary age-feature outputs and saving the verification transcript:
 
-## 9. Results and uncertainty
+```bash
+python -m streamlit run app.py
+```
 
-- `monthly_metrics.csv` stores all model × method × seed × month evaluations, including raw confusion counts, age group counts, thresholds and achieved validation FPR.
-- `summary.csv` stores equal-weight means across five months and three seeds, with bootstrap intervals.
-- `paired_comparisons.csv` stores all three within-model method contrasts for recall and distance from parity. A positive recall difference favours the second method. A negative distance difference favours the second method.
-- `data_profile.csv` stores monthly group sizes and fraud counts.
-- `manifest.json` records the dataset checksum, software, seeds, model settings relevant to replication and bootstrap configuration.
-- `recall.png`, `ratio.png` and `test_fpr.png` plot monthly seed means. `fit_log.txt` and protocol test output in the reference results record execution evidence.
+Open http://localhost:8501 if the browser does not open automatically. Stop the server with Ctrl+C.
 
-The 2,000-draw bootstrap resamples test cases within each month by fraud status and, for genuine cases, age group. All methods and seeds for one classifier use the same sampled test rows in each draw. A multinomial over joint binary prediction patterns yields the same conditional distribution as explicitly resampling rows. Percentile intervals describe variation conditional on these months, fitted models and chosen thresholds. They do not estimate the variation across future months, new training samples or independent deployments. A directional claim requires both a paired interval that excludes zero and non-overlapping marginal intervals. Comparisons are exploratory and intervals are not adjusted for multiple comparisons.
+The dashboard reads `results/` relative to the source directory through `dashboard_data.py`. Its main comparison screens display saved CSV values, interactive charts, monthly metrics, fairness audits and statistical comparisons. The optional **Live experiment** screen trains a single selected window and does not replace the full aggregate files. For a quick live demonstration, choose Logistic Regression, Static, test month 3 and seed 42.
 
+The current application caches loaded aggregate data. After regenerating results, restart Streamlit or clear its cache and rerun the application to avoid displaying stale values. Do not run comparison while reading the same output files in the dashboard.
 
-## 10. Reproducibility, ethics and academic submission
+## 10. Output files
 
-Dataset citation: Jesus, S., Pombal, J., Alves, D., Cruz, A., Saleiro, P., Ribeiro, R.P., Gama, J. and Bizarro, P. (2022) ‘Turning the tables: biased, imbalanced, dynamic tabular datasets for ML evaluation’, *Advances in Neural Information Processing Systems*, 35, pp. 33563–33575. https://doi.org/10.52202/068431-2432
+| File in `results/` | Purpose | Producer |
+|---|---|---|
+| `monthly_metrics.csv` | 180 monthly records for the full benchmark, including thresholds and confusion counts | `compare.py` |
+| `summary.csv` | 12 model-strategy summaries and confidence intervals | `compare.py` |
+| `paired_comparisons.csv` | 24 within-model contrasts of recall and parity distance | `compare.py` |
+| `data_profile.csv` | Monthly age-group counts and fraud prevalence | `compare.py` |
+| `manifest.json` | Dataset checksum, seeds, software versions and settings | `compare.py` |
+| `recall.png`, `ratio.png`, `test_fpr.png` | Monthly performance and fairness plots | `compare.py` |
+| `age_feature_check.csv` | Mean metrics with and without age | Supplementary age script (add separately) |
+| `age_feature_intervals.csv` | Paired differences and confidence intervals | Supplementary age script (add separately) |
+| `age_feature_monthly.csv` | 30 supplementary monthly evaluations | Supplementary age script (add separately) |
+| `age_feature_manifest.json` | Supplementary experiment provenance | Supplementary age script (add separately) |
+| `verification.txt` | Verification transcript | `verify_reference.py` with output redirection |
 
-Jesus, S., Pombal, J., Alves, D., Cruz, A., Saleiro, P., Ribeiro, R.P., Gama, J. and Bizarro, P. (2022) ‘Turning the tables: biased, imbalanced, dynamic tabular datasets for ML evaluation’, *Advances in Neural Information Processing Systems*, 35, pp. 33563–33575. [Paper](https://doi.org/10.52202/068431-2432).
+## 11. Code organisation
 
-The Kaggle v2 metadata identifies the download as CC BY-NC-SA 4.0. The publisher’s older [datasheet](https://raw.githubusercontent.com/feedzai/bank-account-fraud/main/documents/datasheet.pdf) lists CC BY-NC-ND 4.0. The package includes code and aggregate outputs. Obtain the CSV directly from the publisher’s release and confirm terms with them before redistributing a dataset copy or adaptation. The benchmark is synthetic and should be used for academic evaluation only. Confirm the university’s ethics requirements with the supervisor.
+| Component | Main inputs | Outputs / responsibility |
+|---|---|---|
+| `experiment.py` / `fraud_retraining/training.py` | Dataset, model, seeds, threads | Checkpoints, prediction flags, monthly metrics |
+| `fraud_retraining/data.py` | BAF CSV | Monthly predictors, labels, audit groups and fingerprint |
+| `fraud_retraining/protocol.py` | Model and test-month configuration | Chronological training and validation plan |
+| `fraud_retraining/models.py` | Training features and estimator settings | Preprocessing and classifiers |
+| `fraud_retraining/metrics.py` | Scores, labels, age groups | Thresholds, performance and fairness metrics |
+| `fraud_retraining/checkpoints.py` | Run configurations and flags | Saved checkpoint and prediction files |
+| `compare.py` / `fraud_retraining/analysis.py` | Dataset and completed runs | Summary tables, paired contrasts, profile and plots |
+| `fraud_retraining/bootstrap.py` | Paired prediction flags and labels | Bootstrap intervals |
+| `verify_reference.py` / `fraud_retraining/verification.py` | Dataset, runs and results | Independent coverage and count checks |
+| `tests/test_protocol.py` | Small arrays, protocol and aggregate tables | Automated test outcomes |
+| `app.py`, `dashboard_data.py`, `charts.py` | Generated aggregate tables and user selections | Streamlit visualisations |
+| `live_experiment.py` | Dataset and selected model/window/seed | Single-window live evaluation |
+
+## 12. Limitations and responsible use
+
+This is an academic research prototype, not a production banking system. The dataset is synthetic; findings may not generalise to real customers or future time periods. Equal age-group FPR is one fairness criterion and does not establish overall fairness. The main models are not hyperparameter-tuned, and results depend on the dataset, temporal protocol and software environment.
+
+The supplied archive contains main benchmark aggregates but lacks the dataset, prediction checkpoints and supplementary age-feature CSVs. Full reproduction and complete dashboard operation require the steps above. No new full-data training, dependency installation or end-to-end dashboard test was conducted when preparing this README. The documented missing-file and test-path issues must be resolved before claiming the complete artefact is ready for assessment.
+
+## 13. Dataset citation
+
+Jesus, S., Pombal, J., Alves, D., Cruz, A., Saleiro, P., Ribeiro, R.P., Gama, J. and Bizarro, P. (2022) ‘Turning the tables: biased, imbalanced, dynamic tabular datasets for ML evaluation’, *Advances in Neural Information Processing Systems*, 35, pp. 33563–33575. https://doi.org/10.52202/068431-2432
+
+Dataset: https://www.kaggle.com/datasets/sgpjesus/bank-account-fraud-dataset-neurips-2022/versions/2
+
+The dashboard also includes a descriptive comparison with Topal et al. (2025), linked at https://doi.org/10.21428/594757db.fca1c492. Different temporal splits and operating points limit direct comparability.

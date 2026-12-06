@@ -1,5 +1,3 @@
-"""Load the BAF data and keep age and labels outside the model inputs."""
-
 from dataclasses import dataclass
 from hashlib import file_digest
 from pathlib import Path

@@ -4,3 +4,10 @@ __pycache__/
 /data/*.csv
 /runs/
 /outputs/
+.agents/
+__pycache__/
+venv/
+.DS_Store
+__MACOSX/
+.vscode/
+.idea/

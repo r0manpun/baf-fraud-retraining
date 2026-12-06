@@ -1,0 +1,15 @@
+{
+  "sha256": "7bf10a37ce07e72e14c1b09e5efee3d27261baff4facc7da767b0474dcf9b809",
+  "demo": false,
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "threads": 1,
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 917,
+  "model": "lightgbm",
+  "method": "static",
+  "difference": "excluded minus included"
+}

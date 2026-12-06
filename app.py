@@ -1,5 +1,3 @@
-"""BAF research demonstration. Launch with: python -m streamlit run app.py."""
-
 from pathlib import Path
 
 import pandas as pd
@@ -40,7 +38,7 @@ st.markdown("""
 @st.cache_data
 def data():
     return load_results()
-
+     
 
 summary, monthly, paired, profile, manifest = data()
 
@@ -268,7 +266,7 @@ else:
     a, b = st.columns(2)
     month = a.slider("Test month", 3, 7, 3)
     seed = b.selectbox("Random seed", [42, 123, 2026])
-    from baf_retraining.protocol import train_months
+    from fraud_retraining.protocol import train_months
     training_window = train_months(method, month)
     st.subheader(f"{MODELS[model]} · {METHODS[method]} window")
     timeline("-".join(map(str, training_window)), month - 1, month)

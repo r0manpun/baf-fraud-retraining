@@ -1,0 +1,4 @@
+Verified all 108 fitted-window records and all 180 expected monthly evaluations.
+Recomputed confusion counts and age-group metrics directly from saved flags.
+Verified identical month-3 flags, validation FPR caps, and aggregate means.
+Verified all marginal and paired draws were valid and the directional rule was applied.

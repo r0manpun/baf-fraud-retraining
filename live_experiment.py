@@ -3,10 +3,10 @@
 from pathlib import Path
 from importlib.metadata import version
 
-from baf_retraining.data import BASE_V2_SHA256, dataset_fingerprint, load_months
-from baf_retraining.models import make_model, make_preprocessor
-from baf_retraining.protocol import train_months
-from baf_retraining.training import evaluate_window, score_months, PACKAGES
+from fraud_retraining.data import BASE_V2_SHA256, dataset_fingerprint, load_months
+from fraud_retraining.models import make_model, make_preprocessor
+from fraud_retraining.protocol import train_months
+from fraud_retraining.training import evaluate_window, score_months, PACKAGES
 
 
 def run_window(path: Path, model: str, method: str, month: int, seed: int):

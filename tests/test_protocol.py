@@ -4,8 +4,8 @@ from pathlib import Path
 from itertools import product
 import numpy as np
 import pandas as pd
-from baf_retraining.protocol import METHODS, MODELS, DEFAULT_SEEDS, TEST_MONTHS, train_months, evaluation_plan
-from baf_retraining.metrics import choose_threshold, measurements, METRICS
+from fraud_retraining.protocol import METHODS, MODELS, DEFAULT_SEEDS, TEST_MONTHS, train_months, evaluation_plan
+from fraud_retraining.metrics import choose_threshold, measurements, METRICS
 
 ROOT = Path(__file__).resolve().parents[1]
 

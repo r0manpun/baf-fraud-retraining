@@ -1,0 +1,99 @@
+{
+  "dataset_release": "Kaggle v2",
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 917,
+  "configurations": [
+    {
+      "dataset": "BAF Base",
+      "sha256": "7bf10a37ce07e72e14c1b09e5efee3d27261baff4facc7da767b0474dcf9b809",
+      "model": "logistic",
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "threads": 1,
+      "forest_trees": 100,
+      "python": "3.13.5",
+      "packages": {
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scipy": "1.17.0",
+        "scikit-learn": "1.8.0",
+        "xgboost": "3.4.1",
+        "lightgbm": "4.7.0",
+        "matplotlib": "3.10.8",
+        "threadpoolctl": "3.6.0"
+      }
+    },
+    {
+      "dataset": "BAF Base",
+      "sha256": "7bf10a37ce07e72e14c1b09e5efee3d27261baff4facc7da767b0474dcf9b809",
+      "model": "forest",
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "threads": 6,
+      "forest_trees": 100,
+      "python": "3.13.5",
+      "packages": {
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scipy": "1.17.0",
+        "scikit-learn": "1.8.0",
+        "xgboost": "3.4.1",
+        "lightgbm": "4.7.0",
+        "matplotlib": "3.10.8",
+        "threadpoolctl": "3.6.0"
+      }
+    },
+    {
+      "dataset": "BAF Base",
+      "sha256": "7bf10a37ce07e72e14c1b09e5efee3d27261baff4facc7da767b0474dcf9b809",
+      "model": "xgboost",
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "threads": 1,
+      "forest_trees": 100,
+      "python": "3.13.5",
+      "packages": {
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scipy": "1.17.0",
+        "scikit-learn": "1.8.0",
+        "xgboost": "3.4.1",
+        "lightgbm": "4.7.0",
+        "matplotlib": "3.10.8",
+        "threadpoolctl": "3.6.0"
+      }
+    },
+    {
+      "dataset": "BAF Base",
+      "sha256": "7bf10a37ce07e72e14c1b09e5efee3d27261baff4facc7da767b0474dcf9b809",
+      "model": "lightgbm",
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "threads": 1,
+      "forest_trees": 100,
+      "python": "3.13.5",
+      "packages": {
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scipy": "1.17.0",
+        "scikit-learn": "1.8.0",
+        "xgboost": "3.4.1",
+        "lightgbm": "4.7.0",
+        "matplotlib": "3.10.8",
+        "threadpoolctl": "3.6.0"
+      }
+    }
+  ]
+}
